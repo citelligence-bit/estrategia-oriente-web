@@ -65,6 +65,11 @@ alter table public.courtesy_codes enable row level security;
 revoke execute on function public.claim_courtesy(text) from public, anon, authenticated;
 revoke execute on function public.release_courtesy(text) from public, anon, authenticated;
 
+-- Proyectos nuevos de Supabase no dan permisos automáticos: se los damos solo al servidor.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.registrations, public.courtesy_codes to service_role;
+grant execute on function public.claim_courtesy(text), public.release_courtesy(text) to service_role;
+
 -- Ejemplo de cortesías (edita y ejecuta cuando las necesites):
 -- insert into courtesy_codes (code, tipo, max_uses, note) values
 --   ('PRINCIPAL-VIP', 'vip', 6, 'Patrocinador principal'),
