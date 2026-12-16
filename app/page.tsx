@@ -29,10 +29,10 @@ const EJES = [
     glyph: <><path d="M4 26h9l4-10 6 20 5-14 3 4h13" /><circle cx="24" cy="24" r="20" opacity=".35" /></>,
   },
   {
-    n: "EJE 04", tone: "#5AB8FF", title: "Desarrollo empresarial y emprendimiento",
-    claim: "IA para crear empresas, transformar negocios y acelerar la productividad.",
-    chips: ["Transformación digital", "Automatización de procesos", "Marketing, ventas y servicio", "Inteligencia financiera", "Nuevos productos y servicios", "Emprendimientos de IA", "Agentes autónomos", "Modelos de negocio e inversión"],
-    glyph: <><path d="M6 40V28M16 40V20M26 40V24M36 40V12" /><path d="M4 22l12-10 10 6 16-12" /><circle cx="42" cy="6" r="2" fill="currentColor" /></>,
+    n: "EJE 04", tone: "#5AB8FF", title: "Educación y talento",
+    claim: "IA para transformar cómo enseñamos, aprendemos y formamos el talento del territorio.",
+    chips: ["Aprendizaje personalizado", "Docentes que enseñan con IA", "Tutores y asistentes de estudio", "Formación para el trabajo", "Nuevas habilidades digitales", "Alfabetización en IA", "Educación en línea", "Gestión académica", "Ética y uso responsable en el aula"],
+    glyph: <><path d="M4 18L24 8l20 10-20 10z" /><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22" /><path d="M44 18v12" /><circle cx="44" cy="32" r="1.6" fill="currentColor" /></>,
   },
 ];
 
@@ -96,15 +96,15 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <div><span className="wide">Propósito estratégico</span><h2>Un espacio para <span className="hl">aplicar</span> la IA en el Oriente Antioqueño</h2></div>
-            <p className="lead">Conocimiento, conexión y transferencia de experiencias sobre el desarrollo y la aplicación de la Inteligencia Artificial en los sectores estratégicos de la subregión, para impulsar innovación, competitividad, emprendimiento y desarrollo territorial.</p>
+            <p className="lead">Conocimiento, conexión y transferencia de experiencias sobre el desarrollo y la aplicación de la Inteligencia Artificial en los sectores estratégicos de la subregión, para impulsar innovación, formación de talento, competitividad y desarrollo territorial.</p>
           </div>
           <div className="obj-wrap">
             <ol className="objectives">
               {[
-                "Acercar a empresarios, instituciones y emprendedores a las tendencias y oportunidades de la IA.",
+                "Acercar a empresarios, educadores, instituciones y emprendedores a las tendencias y oportunidades de la IA.",
                 "Presentar aplicaciones reales de IA en los cuatro sectores priorizados.",
-                "Conectar expertos internacionales, nacionales y regionales con el ecosistema empresarial.",
-                "Identificar oportunidades de innovación y nuevos modelos de negocio.",
+                "Formar el talento del territorio en el uso práctico y responsable de la IA.",
+                "Conectar expertos internacionales, nacionales y regionales con empresas, colegios y universidades.",
                 "Promover alianzas para impulsar proyectos de transformación tecnológica en la subregión.",
               ].map((t, i) => (
                 <li key={i}><span className="n">0{i + 1}</span><p>{t}</p></li>
@@ -165,7 +165,7 @@ export default function Home() {
           <div className="exp">
             <article><span className="k"><b>Charlas</b>de expertos</span><p>Conferencias magistrales y paneles sectoriales con casos de IA aplicada.</p></article>
             <article><span className="k"><b>Emprendimientos</b>innovadores</span><p>Startups y proyectos de la región que ya resuelven problemas con IA.</p></article>
-            <article><span className="k"><b>Networking</b>estratégico</span><p>Encuentros entre empresarios, expertos, instituciones y emprendedores.</p></article>
+            <article><span className="k"><b>Networking</b>estratégico</span><p>Encuentros entre empresarios, educadores, expertos, instituciones y emprendedores.</p></article>
             <article><span className="k"><b>Exposiciones</b>tecnológicas</span><p>Soluciones de IA demostradas en vivo, listas para probar.</p></article>
           </div>
           <div className="results">
@@ -173,7 +173,7 @@ export default function Home() {
             <ul>
               <li><b>Agenda de oportunidades</b>Necesidades y oportunidades de IA identificadas por sector.</li>
               <li><b>Data del evento</b>Analítica del recorrido de los asistentes por charlas y exposiciones.</li>
-              <li><b>Conexiones</b>Relacionamiento entre empresas, expertos, instituciones y emprendedores.</li>
+              <li><b>Conexiones</b>Relacionamiento entre empresas, colegios, universidades, expertos e instituciones.</li>
               <li><b>Memoria de conocimiento</b>Conclusiones, experiencias y recomendaciones documentadas.</li>
             </ul>
           </div>
@@ -257,7 +257,7 @@ export default function Home() {
                 <tr><td>Turismo</td><td>Cajas de compensación, hoteles, operadores turísticos, gremios y entidades de promoción turística</td></tr>
                 <tr><td>Aeropuerto y zona franca</td><td>Aeropuertos, operadores logísticos, empresas de carga, zonas francas y agencias de aduanas</td></tr>
                 <tr><td>Salud y bienestar</td><td>Hospitales, clínicas, universidades, EPS, IPS y empresas de tecnología en salud</td></tr>
-                <tr><td>Empresarial y emprendimiento</td><td>Cámaras de comercio, universidades, incubadoras, aceleradoras y empresas tecnológicas</td></tr>
+                <tr><td>Educación y talento</td><td>Universidades, colegios, SENA, plataformas de educación en línea, secretarías de educación y cajas de compensación</td></tr>
                 <tr><td>Transversal</td><td>Alcaldías, Gobernación, entidades de CTeI y organizaciones de cooperación internacional</td></tr>
               </tbody>
             </table>

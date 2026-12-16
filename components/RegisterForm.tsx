@@ -12,7 +12,7 @@ const EJE_LABEL: Record<string, string> = {
   "Turismo inteligente": "Turismo",
   "Aeropuerto y zona franca": "Aeropuerto y zona franca",
   "Salud y bienestar": "Salud y bienestar",
-  "Desarrollo empresarial y emprendimiento": "Empresarial y emprendimiento",
+  "Educación y talento": "Educación y talento",
 };
 const MUNICIPIOS = ["Rionegro", "Marinilla", "El Carmen de Viboral", "La Ceja", "El Retiro", "Guarne", "El Santuario", "La Unión", "Medellín"];
 
