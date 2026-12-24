@@ -16,6 +16,18 @@ const EJE_LABEL: Record<string, string> = {
 };
 const MUNICIPIOS = ["Rionegro", "Marinilla", "El Carmen de Viboral", "La Ceja", "El Retiro", "Guarne", "El Santuario", "La Unión", "Medellín"];
 
+// Red o campaña del enlace con el que llegó la persona (?utm_source=instagram&utm_campaign=preventa).
+const ORIGEN_KEY = "eia-origen";
+function saveOrigen() {
+  const q = new URLSearchParams(window.location.search);
+  const origen = [q.get("utm_source"), q.get("utm_campaign")].filter(Boolean).join(" / ").toLowerCase();
+  if (!origen) return;
+  try { sessionStorage.setItem(ORIGEN_KEY, origen); } catch { /* navegador sin almacenamiento */ }
+}
+function readOrigen() {
+  try { return sessionStorage.getItem(ORIGEN_KEY) || ""; } catch { return ""; }
+}
+
 export default function RegisterForm() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -25,6 +37,7 @@ export default function RegisterForm() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
     setNow(new Date());
+    saveOrigen();
     const pick = (e: Event) => {
       const t = (e.target as HTMLElement).closest("[data-pick]") as HTMLElement | null;
       if (t) setModo(t.dataset.pick === "vip" ? "vip" : "general");
@@ -42,6 +55,7 @@ export default function RegisterForm() {
       ["nombre", "apellido", "email", "telefono", "documento", "municipio", "organizacion", "cargo", "perfil", "eje", "website", "tipo", "cortesia"].map((k) => [k, String(f.get(k) || "")]),
     ) as Record<string, unknown>;
     body.consent = f.get("consent") === "on";
+    body.origen = readOrigen();
     if (!body.consent) return setErr("Para inscribirte debes autorizar el tratamiento de datos.");
     setBusy(true);
     try {

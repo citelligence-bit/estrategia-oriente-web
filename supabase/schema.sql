@@ -31,6 +31,7 @@ alter table public.registrations add column if not exists pago_tx     text;     
 alter table public.registrations add column if not exists pago_metodo text;
 alter table public.registrations add column if not exists paid_at     timestamptz;
 alter table public.registrations add column if not exists cortesia_code text;
+alter table public.registrations add column if not exists origen      text;            -- red o campaña del enlace (utm_source / utm_campaign)
 
 create unique index if not exists registrations_email_key on public.registrations (lower(email));
 create index if not exists registrations_created_idx on public.registrations (created_at desc);

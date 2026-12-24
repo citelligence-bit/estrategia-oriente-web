@@ -108,6 +108,13 @@ export async function POST(req: Request) {
   }
   if (!reg) return NextResponse.json({ error: "Intenta de nuevo en un momento." }, { status: 500 });
 
+  // De qué red llegó. Va aparte para que un fallo aquí nunca impida la inscripción.
+  const origen = clean(body.origen, 120);
+  if (origen) {
+    const { error } = await supa.from("registrations").update({ origen }).eq("id", reg.id);
+    if (error) console.error("Origen no guardado", reg.code, error);
+  }
+
   if (reg.pago_estado === "cortesia") {
     const sent = await trySend(reg);
     return NextResponse.json({ ok: true, emailSent: sent, registration: publicView(reg) });
