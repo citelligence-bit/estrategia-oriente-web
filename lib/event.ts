@@ -26,7 +26,7 @@ export const EVENT = {
     "Otro",
   ],
   agenda: [
-    { t: "7:30", title: "Registro y acreditación", sub: "Ingreso con QR y manilla inteligente." },
+    { t: "7:30", title: "Registro y acreditación", sub: "Ingreso con QR y entrega de escarapela." },
     { t: "8:30", title: "Apertura institucional" },
     { t: "9:00", title: "Conferencia magistral internacional" },
     { t: "10:00", title: "Eje 01 · Turismo inteligente", sub: "Charla y casos aplicados." },

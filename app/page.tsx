@@ -206,7 +206,7 @@ export default function Home() {
               <span className="tt">General · Preventa</span>
               <div className="price">$120.000 <small>COP</small></div>
               <p className="when">Enero a marzo de 2027</p>
-              <ul><li>Acceso a toda la jornada</li><li>Conferencias, paneles y exposiciones</li><li>Estaciones de catering</li><li>Manilla inteligente</li></ul>
+              <ul><li>Acceso a toda la jornada</li><li>Conferencias, paneles y exposiciones</li><li>Estaciones de catering</li><li>Escarapela del evento</li></ul>
               <a className="btn btn-primary" href="#registro" data-pick="general">Comprar en preventa</a>
             </article>
             <article>
@@ -214,7 +214,7 @@ export default function Home() {
               <span className="tt">General</span>
               <div className="price">$150.000 <small>COP</small></div>
               <p className="when">Abril y mayo de 2027</p>
-              <ul><li>Acceso a toda la jornada</li><li>Conferencias, paneles y exposiciones</li><li>Estaciones de catering</li><li>Manilla inteligente</li></ul>
+              <ul><li>Acceso a toda la jornada</li><li>Conferencias, paneles y exposiciones</li><li>Estaciones de catering</li><li>Escarapela del evento</li></ul>
               <a className="btn btn-ghost" href="#registro" data-pick="general">Comprar general</a>
             </article>
             <article className="vip">
@@ -238,7 +238,7 @@ export default function Home() {
           </div>
           <div className="tiers">
             <article><span className="lvl">Presentado por</span><h3>Patrocinador Principal</h3><p>Marca que presenta la conferencia: backing, pantalla y escenario, redes y web.</p><div className="slots"><div className="slot">Tu marca aquí</div></div></article>
-            <article><span className="lvl">Por categoría</span><h3>Patrocinador Oficial</h3><p>Dueño de una experiencia: souvenirs, sala VIP, catering, manillas, streaming o un eje.</p><div className="slots"><div className="slot">Disponible</div><div className="slot">Disponible</div></div></article>
+            <article><span className="lvl">Por categoría</span><h3>Patrocinador Oficial</h3><p>Dueño de una experiencia: souvenirs, sala VIP, catering, escarapelas, streaming o un eje.</p><div className="slots"><div className="slot">Disponible</div><div className="slot">Disponible</div></div></article>
             <article><span className="lvl">Respaldo empresarial</span><h3>Aliado de la Estrategia</h3><p>Empresas que respaldan la transformación del Oriente con IA.</p><div className="slots"><div className="slot">Disponible</div><div className="slot">Disponible</div></div></article>
             <article><span className="lvl">Sector público</span><h3>Aliado Institucional</h3><p>Gobierno y entidades públicas que impulsan la agenda de IA del territorio.</p><div className="slots"><div className="slot">Disponible</div><div className="slot">Disponible</div></div></article>
           </div>
