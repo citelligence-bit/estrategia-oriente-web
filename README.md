@@ -96,7 +96,7 @@ Para el sitio definitivo se repite el paso 1 con `red.sql` en la base real y se 
 - El ingreso se valida igual en `/checkin`. Debajo aparece la escarapela asignada, o el campo para entregar una en blanco si no tiene o se dañó. La anterior queda anulada.
 - La lista de cada stand solo incluye a quienes autorizaron que esa marca los contacte.
 - El correo final se envía por tandas desde `/checkin/red`. El plan gratuito de Resend permite 100 correos al día.
-- Los logos de patrocinadores en las pantallas y el correo se configuran en `lib/marca.ts`.
+- Los logos de patrocinadores en las pantallas y el correo se configuran en `lib/marca.ts`. `MARCA_ESCARAPELA` pone al Patrocinador Oficial en la tarjeta, junto al logo del evento; el Principal va en el cordón, que se pide impreso al proveedor.
 
 ## Personalizar
 

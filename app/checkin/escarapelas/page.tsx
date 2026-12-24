@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePin } from "@/components/usePin";
+import { MARCA_ESCARAPELA } from "@/lib/marca";
 import "./print.css";
 
 type Fila = { token: string; nombre: string; apellido: string; organizacion: string; cargo: string; vip: boolean };
@@ -32,8 +33,8 @@ export default function ImprimirPage() {
       {hojas.map((h, i) => (
         <div className="hoja" key={i}>{h.map((f) => (
           <article className={`esc${f.vip ? " vip" : ""}`} key={f.token}>
-            <header><img src="/logo.png" alt="estrateg.ia Oriente" />{f.vip && <b>VIP</b>}</header>
-            <div className="quien">{f.nombre ? <><h2>{f.nombre}</h2><h3>{f.apellido}</h3><p>{[f.cargo, f.organizacion].filter(Boolean).join(", ")}</p></> : <div className="linea">Nombre</div>}</div>
+            <header><img src="/logo.png" alt="estrateg.ia Oriente" />{MARCA_ESCARAPELA && <span className="oficial"><img src={MARCA_ESCARAPELA.logo} alt={MARCA_ESCARAPELA.nombre} /></span>}</header>
+            <div className="quien">{f.vip && <b className="sello">VIP</b>}{f.nombre ? <><h2>{f.nombre}</h2><h3>{f.apellido}</h3><p>{[f.cargo, f.organizacion].filter(Boolean).join(", ")}</p></> : <div className="linea">Nombre</div>}</div>
             <footer><img src={`/api/red-qr?u=${f.token}`} alt={`QR de contacto ${f.token}`} /><p><strong>Acerca tu celular aquí</strong><br />o escanea el código para conectar.<small>{f.token}</small></p></footer>
           </article>
         ))}</div>
