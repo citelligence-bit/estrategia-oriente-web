@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/supabase";
 import { isStaff } from "@/lib/staff";
+import { redActiva } from "@/lib/red";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,5 +26,5 @@ export async function GET(req: Request) {
       headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="inscritos-estrategia-oriente.csv"' },
     });
   }
-  return NextResponse.json({ rows });
+  return NextResponse.json({ rows, red: redActiva() });
 }

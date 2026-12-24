@@ -4,7 +4,9 @@ import { EVENT, fmtCOP, tipoLabel } from "./event";
 import { QR_PREFIX } from "./code";
 import type { Registration } from "./supabase";
 
-const esc = (s: unknown) =>
+const redActiva = () => (process.env.RED_SECRET || "").length >= 32;
+
+export const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export async function qrPng(code: string): Promise<Buffer> {
@@ -36,7 +38,9 @@ function html(r: Registration, site: string) {
 <b>Entrada:</b> ${tipoLabel(r.tipo)}${r.pago_estado === "cortesia" ? " (cortesía)" : ` · ${fmtCOP(r.precio)}`}<br>
 <b>Fecha:</b> ${EVENT.dateLong}. Registro desde las 7:30 a. m.<br>
 <b>Lugar:</b> ${EVENT.venue}, Antioquia<br>
-<b>Eje de interés:</b> ${esc(r.eje)}</td></tr>
+<b>Eje de interés:</b> ${esc(r.eje)}${redActiva() ? `
+<p style="margin:20px 0 0"><b>Conoce a las personas indicadas.</b> Crea tu perfil y en el evento intercambia contactos acercando tu celular a otras escarapelas.</p>
+<p style="margin:12px 0 0"><a href="${site}/red?pase=${esc(r.code)}" style="display:inline-block;background:#1E3BFF;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:24px">Crear mi perfil de contactos</a></p>` : ""}</td></tr>
 <tr><td style="padding:16px 28px;border-top:1px solid #eef1fb;font-size:11px;color:#6b7399">
 Recibes este correo porque te inscribiste en ${esc(site.replace(/^https?:\/\//, ""))}. Tus datos se tratan conforme a la Ley 1581 de 2012.</td></tr>
 </table></td></tr></table></body></html>`;
@@ -55,7 +59,7 @@ export async function sendTicket(r: Registration) {
     replyTo: process.env.EMAIL_REPLY_TO || undefined,
     subject: `Tu pase ${tipoLabel(r.tipo)} para ${EVENT.name} · ${r.code}`,
     html: html(r, site),
-    text: `Hola ${r.nombre}, tu inscripción a ${EVENT.name} quedó confirmada. Tu código de ingreso es ${r.code}. Entrada: ${tipoLabel(r.tipo)}. Fecha: ${EVENT.dateLong}, desde las 7:30 a. m. Lugar: ${EVENT.venue}.`,
+    text: `Hola ${r.nombre}, tu inscripción a ${EVENT.name} quedó confirmada. Tu código de ingreso es ${r.code}. Entrada: ${tipoLabel(r.tipo)}. Fecha: ${EVENT.dateLong}, desde las 7:30 a. m. Lugar: ${EVENT.venue}.${redActiva() ? ` Crea tu perfil de contactos: ${site}/red?pase=${r.code}` : ""}`,
     attachments: [
       { filename: `pase-${r.code}.png`, content: png, contentId: "qr-pase" },
     ],

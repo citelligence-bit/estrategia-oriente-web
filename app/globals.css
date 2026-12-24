@@ -357,3 +357,26 @@ table.att{width:100%;border-collapse:collapse;font-size:.86rem}
 
 .tix a.btn{text-decoration:none}
 .dl-row{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* red de contactos */
+.red{max-width:560px;padding-block:1.6rem 4rem;display:flex;flex-direction:column;gap:1rem}
+.red-logo{width:170px;margin-bottom:.4rem}
+.red-h{font-size:1.45rem}.red-h1{font-size:2rem}.red-sep{margin-top:1.6rem}
+.red-p{color:var(--muted);margin:.35rem 0 1rem}
+.red a:not(.btn):not(.mini-btn){color:var(--sky)}
+.red .btn{justify-content:center;min-height:48px}.red .mini-btn{min-height:44px;font-size:.88rem;padding:.35rem 1rem;display:inline-flex;align-items:center;text-decoration:none}
+.red .pick label{min-height:44px;display:inline-flex;align-items:center}
+.red .pick input:disabled + label{opacity:.45;cursor:not-allowed}
+.red-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line-strong)}
+.red-tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 .9rem var(--f-body);min-height:48px;cursor:pointer;padding:0 .2rem}
+.red-tabs [aria-current]{color:var(--fg);border-color:var(--sky)}
+.red-msg:empty{display:none}.red-msg{color:var(--sky)}
+.red-lista{list-style:none;margin:0;padding:0}.red-lista>li{border-top:1px solid var(--line);padding:1rem 0}.red-lista h3{font-size:1.1rem}.red-lista .red-p{margin-bottom:.4rem}
+.red-mot{list-style:none;padding:0;margin:.5rem 0 .8rem;color:var(--sky);font-size:.95rem}
+.red-sol{border-color:var(--electric)}
+.red-dl{margin:0 0 1.2rem;border-top:1px solid var(--line)}.red-dl div{padding:.7rem 0;border-bottom:1px solid var(--line)}.red-dl dt{color:var(--muted);font-size:.85rem}.red-dl dd{margin:0;font-weight:600}
+.red-ok{color:var(--ok);margin-bottom:.8rem}
+.red-link{padding:.8rem 0}
+.red-marca{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;text-decoration:none;font-size:.85rem}.red-marca img{height:28px;width:auto}
+.red-slogo{max-height:56px;width:auto;margin-bottom:1rem}
+.red-ancho{max-width:820px}
