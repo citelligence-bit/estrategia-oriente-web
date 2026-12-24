@@ -36,7 +36,7 @@ const EJES = [
   },
 ];
 
-const TICKER = ["Congreso", "Charlas", "Innovación", "Conexiones", "Rionegro · Antioquia", "26 · 05 · 2027"];
+const TICKER = ["Conferencia", "Charlas", "Innovación", "Conexiones", "Rionegro · Antioquia", "26 · 05 · 2027"];
 
 export default function Home() {
   return (
