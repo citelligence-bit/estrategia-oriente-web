@@ -18,7 +18,8 @@ export default function PasePage({ params }: { params: Promise<{ code: string }>
     const load = async () => {
       try {
         const res = await fetch(`/api/pase/${encodeURIComponent(code)}`, { cache: "no-store" });
-        if (res.status === 404) { setError("No encontramos este pase. Revisa el enlace o escríbenos."); return; }
+        if (res.status === 404 || res.status === 400) { setError("No encontramos este pase. Revisa el enlace o escríbenos."); return; }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`); // falla temporal: se reintenta abajo
         const j = await res.json();
         if (stop) return;
         setPass(j.registration);
