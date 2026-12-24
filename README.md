@@ -62,6 +62,42 @@ npm run dev                  # http://localhost:3000
 - Cupos: 300 en total y 40 VIP (`EVENT.capacity`). Una reserva sin pagar guarda su cupo 30 minutos.
 - Cortesías: se crean como códigos en la tabla `courtesy_codes`, cada uno con tipo (general o VIP) y número de usos. Ejemplos al final de `supabase/schema.sql`. Así cada patrocinador recibe su propio código con las cortesías de su nivel.
 
+## Red de contactos en la escarapela (NFC)
+
+Cada escarapela lleva una etiqueta NFC y un QR impreso con el mismo enlace (`/m/<token>`). Quien acerca su celular ve el perfil de esa persona y, si ambos aceptan, intercambian contacto. No se instala ninguna aplicación. En un stand, el mismo gesto entrega el material de la marca.
+
+**Está apagada mientras no exista `RED_SECRET`.** Sin esa variable, la inscripción, el pase y el ingreso funcionan igual que antes.
+
+| Parte | Ruta |
+|---|---|
+| Perfil, sugerencias y contactos del asistente | `/red` (entra con su código de pase y los últimos 4 dígitos del documento) |
+| Lo que se abre al tocar una escarapela o un stand | `/m/<token>` |
+| Asignar escarapelas, grabar etiquetas, stands, cifras y correo final | `/checkin/red` (PIN del staff) |
+| Hojas A4 para imprimir, 4 escarapelas de 10 × 14 cm | `/checkin/escarapelas` (PIN del staff) |
+
+### Activarla en un sitio de prueba
+
+1. Crea un proyecto de Supabase aparte. Ejecuta `supabase/schema.sql` y luego `supabase/red.sql`.
+2. Publica esta rama como otra aplicación web, con su propio subdominio, y pon ese subdominio en `NEXT_PUBLIC_SITE_URL`. Las etiquetas guardan esa dirección: las de prueba no sirven en el sitio definitivo hasta volver a grabarlas.
+3. Agrega las variables de `.env.example`. `RED_SECRET` es un texto aleatorio de 32 caracteres o más, por ejemplo el resultado de `openssl rand -hex 32`. No lo cambies durante el evento: cierra la sesión de todos.
+
+Para el sitio definitivo se repite el paso 1 con `red.sql` en la base real y se agrega `RED_SECRET`.
+
+### Preparar las escarapelas
+
+1. En `/checkin/red`, *Asignar a los inscritos* y crea unas 30 en blanco para reemplazos.
+2. Imprime desde `/checkin/escarapelas` al 100 % de tamaño.
+3. Pega una etiqueta NTAG213 de 25 mm por detrás, centrada en el texto *Acerca tu celular aquí*. Aléjala de ganchos metálicos y no uses papel ni laminado metalizado. Papel, PVC y funda de acetato sirven.
+4. Graba cada etiqueta desde `/checkin/red` en Chrome para Android. En iPhone, copia el enlace y grábalo como URL con una aplicación como NFC Tools.
+5. Toca cada escarapela con un iPhone y un Android antes de empacarla. No bloquees las etiquetas hasta terminar las pruebas: el bloqueo no se puede deshacer.
+
+### Día del evento
+
+- El ingreso se valida igual en `/checkin`. Debajo aparece la escarapela asignada, o el campo para entregar una en blanco si no tiene o se dañó. La anterior queda anulada.
+- La lista de cada stand solo incluye a quienes autorizaron que esa marca los contacte.
+- El correo final se envía por tandas desde `/checkin/red`. El plan gratuito de Resend permite 100 correos al día.
+- Los logos de patrocinadores en las pantallas y el correo se configuran en `lib/marca.ts`. `MARCA_ESCARAPELA` pone al Patrocinador Oficial en la tarjeta, junto al logo del evento; el Principal va en el cordón, que se pide impreso al proveedor.
+
 ## Personalizar
 
 - Fecha, lugar, agenda, precios, ejes y perfiles: `lib/event.ts`.

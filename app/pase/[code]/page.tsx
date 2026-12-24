@@ -11,6 +11,7 @@ export default function PasePage({ params }: { params: Promise<{ code: string }>
   const [pass, setPass] = useState<PublicPass | null>(null);
   const [error, setError] = useState("");
   const [tries, setTries] = useState(0);
+  const [red, setRed] = useState(false);
 
   useEffect(() => {
     let stop = false;
@@ -22,6 +23,7 @@ export default function PasePage({ params }: { params: Promise<{ code: string }>
         const j = await res.json();
         if (stop) return;
         setPass(j.registration);
+        setRed(!!j.red);
         n++; setTries(n);
         if (j.registration?.pago_estado === "pendiente" && n < 40) setTimeout(load, 3000);
       } catch {
@@ -58,6 +60,7 @@ export default function PasePage({ params }: { params: Promise<{ code: string }>
             </div>
             <Ticket pass={pass} />
             <div className="after">
+              {red && (st === "aprobado" || st === "cortesia") && <a className="btn btn-primary" href={`/red?pase=${pass.code}`}>Crear mi perfil de contactos</a>}
               {(st === "aprobado" || st === "cortesia") && <a className="btn btn-ghost" href={`/api/qr/${pass.code}`} download={`pase-${pass.code}.png`}>Descargar QR</a>}
               {st === "rechazado" && <a className="btn btn-primary" href="/#registro">Intentar de nuevo</a>}
               <a className="btn btn-ghost" href="/">Volver al sitio</a>

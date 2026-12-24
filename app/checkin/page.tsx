@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import jsQR from "jsqr";
+import EntregarEscarapela, { esEscarapela } from "@/components/EntregarEscarapela";
 
 type Row = {
   code: string; nombre: string; apellido: string; email: string; documento: string;
@@ -24,6 +25,8 @@ export default function CheckinPage() {
   const [q, setQ] = useState("");
   const [code, setCode] = useState("");
   const [result, setResult] = useState<Result>({ s: "idle" });
+  const [red, setRed] = useState(false);
+  const [tag, setTag] = useState<{ v: string; n: number }>({ v: "", n: 0 });
   const [cam, setCam] = useState(false);
   const [camErr, setCamErr] = useState("");
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -37,7 +40,7 @@ export default function CheckinPage() {
   const load = useCallback(async (p: string) => {
     const res = await fetch("/api/attendees", { headers: { "x-staff-pin": p }, cache: "no-store" });
     if (res.status === 401) { setPin(null); setPinErr("PIN incorrecto."); try { sessionStorage.removeItem(PIN_KEY); } catch {} return false; }
-    if (res.ok) setRows((await res.json()).rows);
+    if (res.ok) { const j = await res.json(); setRows(j.rows); setRed(!!j.red); }
     else setPinErr("No se pudo cargar la lista de inscritos. Revisa la configuración del servidor.");
     return res.ok;
   }, []);
@@ -102,8 +105,12 @@ export default function CheckinPage() {
             const now = Date.now();
             if (hit && (hit.data !== lastScan.current.v || now - lastScan.current.t > 4000)) {
               lastScan.current = { v: hit.data, t: now };
-              setCode(hit.data.replace(/^ESTRATEGIA-ORIENTE:/, ""));
-              validate(hit.data);
+              // El QR de una escarapela se entrega al último pase validado; no se valida como pase.
+              if (esEscarapela(hit.data)) setTag((t) => ({ v: hit.data, n: t.n + 1 }));
+              else {
+                setCode(hit.data.replace(/^ESTRATEGIA-ORIENTE:/, ""));
+                validate(hit.data);
+              }
             }
           }
           raf = requestAnimationFrame(tick);
@@ -156,6 +163,7 @@ export default function CheckinPage() {
           <img src="/logo.png" alt="estrateg.ia Oriente" />
           <div style={{ display: "flex", gap: ".6rem", alignItems: "center" }}>
             <span className="wide">Control de ingreso</span>
+            {red && <a className="mini-btn" href="/checkin/red" style={{ textDecoration: "none" }}>Escarapelas y contactos</a>}
             <button className="mini-btn" onClick={exportCsv}>Exportar CSV</button>
             <button className="mini-btn" onClick={() => { setPin(null); try { sessionStorage.removeItem(PIN_KEY); } catch {} }}>Salir</button>
           </div>
@@ -184,6 +192,7 @@ export default function CheckinPage() {
             {camErr && <p className="err">{camErr}</p>}
             {cam && <div className="scanner"><video ref={videoRef} playsInline muted /></div>}
             <ResultCard result={result} />
+            {red && (result.s === "ok" || result.s === "dup") && <EntregarEscarapela key={result.r.code} pin={pin} code={result.r.code} nombre={result.r.nombre} leida={tag} />}
           </div>
         </div>
         <div>
@@ -243,7 +252,7 @@ function ResultCard({ result }: { result: Result }) {
         <h3>{result.s === "ok" ? (r.tipo === "vip" ? "Bienvenido · VIP" : "Bienvenido, ingreso registrado") : "Ya ingresó"}</h3>
         <p><b>{r.nombre} {r.apellido}</b> · {r.organizacion || "Independiente"} · Doc. {r.documento}<br />
           {result.s === "dup" && r.checked_in_at ? `Registró ingreso el ${fmt(r.checked_in_at)}.` : `Entrada ${r.tipo === "vip" ? "VIP" : "General"}${r.pago_estado === "cortesia" ? " (cortesía)" : ""} · Eje: ${r.eje}`}
-          {result.s === "ok" && r.tipo === "vip" && <><br /><b>Entregar manilla VIP y guiar a la sala VIP.</b></>}</p>
+          {result.s === "ok" && r.tipo === "vip" && <><br /><b>Entregar escarapela VIP y guiar a la sala VIP.</b></>}</p>
       </div>
     </div>
   );
